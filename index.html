@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaitoon Healthcare Limited — A-to-Z Business Playbook</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --z-navy: #152D58;
+      --z-navy-deep: #0D1E3D;
+      --z-navy-2: #1E3D73;
+      --z-sky: #6BB9E3;
+      --z-sky-d: #1E73A8;
+      --z-leaf: #0D4A32;
+      --z-olive: #6F6224;
+      --z-red: #E51522;
+      --z-ink: #1C2940;
+      --z-muted: #54647B;
+      --z-surf: #F4F7FB;
+      --z-line: #CBD5E1;
+      --z-line-l: #E3E9F1;
+    }
+    body {
+      background: #F4F7FB;
+      color: #1C2940;
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+    }
+    .z-hero {
+      background: linear-gradient(135deg, #0D1E3D 0%, #152D58 55%, #1C3B70 100%);
+    }
+    .z-grid-bg {
+      background-image: linear-gradient(to right, rgba(107,185,227,0.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(107,185,227,0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .z-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(21,45,88,0.05);
+    }
+    .z-accent-top {
+      border-top: 3.5px solid #152D58;
+    }
+    .z-accent-leaf {
+      border-left: 4px solid #0D4A32;
+    }
+    .z-accent-red {
+      border-left: 4px solid #E51522;
+    }
+    .z-accent-sky {
+      border-left: 4px solid #1E73A8;
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <!-- Top Brand Spine -->
+  <div class="h-1.5 w-full flex">
+    <div class="w-1/4 bg-[#E51522]"></div>
+    <div class="w-1/2 bg-[#152D58]"></div>
+    <div class="w-1/4 bg-[#0D4A32]"></div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Swiss Monolith Cover Header -->
+    <header class="z-hero rounded overflow-hidden border border-[#152D58] shadow-md relative">
+      <div class="z-grid-bg p-6 sm:p-8 relative">
+        <!-- Left Vertical Tri-Color Flag -->
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 flex flex-col">
+          <div class="h-1/3 bg-[#E51522]"></div>
+          <div class="h-1/3 bg-[#6BB9E3]"></div>
+          <div class="h-1/3 bg-[#0D4A32]"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pl-2">
+          <div class="space-y-3">
+            <!-- White Logo Tile -->
+            <div class="inline-flex items-center gap-3 bg-white px-3.5 py-2 rounded border-l-4 border-[#0D4A32] shadow-sm">
+              <img src="zaitoon_logo_dark.png" alt="Zaitoon Healthcare Limited" class="h-9 w-auto object-contain" />
+            </div>
+
+            <div class="text-xs font-semibold tracking-wider uppercase text-[#6BB9E3]">
+              ZAITOON HEALTHCARE LIMITED · EXECUTIVE OPERATIONS PLAYBOOK
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-semibold text-white leading-snug">
+              নিশ রিসার্চ থেকে ফুল বিজনেস রান — A-to-Z গাইডবুক
+            </h1>
+            <p class="text-xs sm:text-sm text-[#CBD5E1] max-w-2xl">
+              “শুধু পণ্য বা চিকিৎসা নয়—আপনার পরিবারের সুস্থতার স্থায়ী সঙ্গী।”
+            </p>
+          </div>
+
+          <div class="flex flex-col items-start sm:items-end gap-2 shrink-0">
+            <span class="text-xs font-semibold px-3 py-1 rounded-sm border border-[#E51522] text-white bg-[#E51522]/20 tracking-wider">
+              INTERNAL PLAYBOOK
+            </span>
+            <button id="resetProgressBtn" class="text-xs px-3 py-1.5 rounded-sm border border-[#6BB9E3]/40 text-[#6BB9E3] hover:bg-white/10 transition">
+              চেকলিস্ট রিসেট
+            </button>
+          </div>
+        </div>
+
+        <!-- ECG Heartbeat SVG Divider -->
+        <div class="mt-5 mb-4 pl-2">
+          <svg viewBox="0 0 600 24" class="w-full h-5" preserveAspectRatio="none">
+            <polyline fill="none" stroke="#6BB9E3" stroke-width="1.5" stroke-opacity="0.45"
+              points="0,12 180,12 195,12 203,3 212,21 221,2 230,17 238,12 600,12" />
+            <circle cx="221" cy="2" r="2.2" fill="#E51522" />
+          </svg>
+        </div>
+
+        <!-- Progress Strip -->
+        <div class="bg-white/10 border border-white/15 rounded-sm p-3 pl-4 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-[#E3E9F1]">সামগ্রিক অগ্রগতি (অটো-সেভড)</span>
+            <span id="progressText" class="font-mono font-semibold text-[#6BB9E3]">0 / 0 সম্পন্ন (0%)</span>
+          </div>
+          <div class="w-full h-2 bg-[#0D1E3D] rounded-sm overflow-hidden">
+            <div id="progressBar" class="h-full bg-[#6BB9E3] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom White Metadata & Phase Filter Strip -->
+      <div class="bg-white px-4 sm:px-6 py-3 border-t border-[#CBD5E1]">
+        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" id="phaseTabs">
+          <button data-phase="all" class="phase-tab text-xs font-semibold px-3 py-1.5 rounded-sm bg-[#152D58] text-white border border-[#152D58]">
+            সব ৭টি ধাপ
+          </button>
+          <button data-phase="1" class="phase-tab text-xs font-medium px-3 py-1.5 rounded-sm bg-[#F4F7FB] text-[#1C2940] border border-[#CBD5E1] hover:border-[#152D58]">
+            ০১. নিশ রিসার্চ
+          </button>
+          <button data-phase="2" class="phase-tab text-xs font-medium px-3 py-1.5 rounded-sm bg-[#F4F7FB] text-[#1C2940] border border-[#CBD5E1] hover:border-[#152D58]">
+            ০২. প্রোডাক্ট ও সোর্সিং
+          </button>
+          <button data-phase="3" class="phase-tab text-xs font-medium px-3 py-1.5 rounded-sm bg-[#F4F7FB] text-[#1C2940] border border-[#CBD5E1] hover:border-[#152D58]">
+            ০৩. Finance & CM3
+          </button>
+          <button data-phase="4" class="phase-tab text-xs font-medium px-3 py-1.5 rounded-sm bg-[#F4F7FB] text-[#1C2940] border border-[#CBD5E1] hover:border-[#152D58]">
+            ০৪. Legal & QA গেট
+          </button>
+          <button data-phase="5" class="phase-tab text-xs font-medium px-3 py-1.5 rounded-sm bg-[#F4F7FB] text-[#1C2940] border border-[#CBD5E1] hover:border-[#152D58]">
+            ০৫. অফার, কপি ও টেক
+          </button>
+          <button data-phase="6" class="phase-tab text-xs font-medium px-3 py-1.5 rounded-sm bg-[#F4F7FB] text-[#1C2940] border border-[#CBD5E1] hover:border-[#152D58]">
+            ০৬. লঞ্চ, Ads ও Ops
+          </button>
+          <button data-phase="7" class="phase-tab text-xs font-medium px-3 py-1.5 rounded-sm bg-[#F4F7FB] text-[#1C2940] border border-[#CBD5E1] hover:border-[#152D58]">
+            ০৭. রিটেনশন ও স্কেল
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live CM3 & Max CPA Calculator -->
+    <section id="calcSection" class="z-card z-accent-top p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b-2 border-[#6BB9E3] pb-3">
+        <div>
+          <div class="text-xs font-semibold text-[#1E73A8] uppercase tracking-wider">UNIT ECONOMICS GATE</div>
+          <h2 class="text-base sm:text-lg font-semibold text-[#152D58]">
+            লাইভ প্রোডাক্ট ভ্যালিডেশন ক্যালকুলেটর (`CM3` ও `Max Payable CPA`)
+          </h2>
+        </div>
+        <span id="calcVerdict" class="text-xs font-semibold px-3 py-1 rounded-sm border">
+          যাচাই চলছে...
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <label class="space-y-1 text-xs">
+          <span class="text-[#54647B] font-medium block">বিক্রয়মূল্য (৳)</span>
+          <input id="cPrice" type="number" value="1050" class="w-full px-2.5 py-1.5 rounded-sm bg-[#F4F7FB] border border-[#CBD5E1] text-[#152D58] font-mono font-semibold focus:outline-none focus:border-[#152D58]" />
+        </label>
+        <label class="space-y-1 text-xs">
+          <span class="text-[#54647B] font-medium block">পণ্য COGS (৳)</span>
+          <input id="cCogs" type="number" value="170" class="w-full px-2.5 py-1.5 rounded-sm bg-[#F4F7FB] border border-[#CBD5E1] text-[#152D58] font-mono font-semibold focus:outline-none focus:border-[#152D58]" />
+        </label>
+        <label class="space-y-1 text-xs">
+          <span class="text-[#54647B] font-medium block">প্যাক + গিফট (৳)</span>
+          <input id="cGift" type="number" value="110" class="w-full px-2.5 py-1.5 rounded-sm bg-[#F4F7FB] border border-[#CBD5E1] text-[#152D58] font-mono font-semibold focus:outline-none focus:border-[#152D58]" />
+        </label>
+        <label class="space-y-1 text-xs">
+          <span class="text-[#54647B] font-medium block">ডেলিভারি + RTO (৳)</span>
+          <input id="cShip" type="number" value="130" class="w-full px-2.5 py-1.5 rounded-sm bg-[#F4F7FB] border border-[#CBD5E1] text-[#152D58] font-mono font-semibold focus:outline-none focus:border-[#152D58]" />
+        </label>
+        <label class="space-y-1 text-xs">
+          <span class="text-[#54647B] font-medium block">ওভারহেড/অর্ডার (৳)</span>
+          <input id="cFixed" type="number" value="65" class="w-full px-2.5 py-1.5 rounded-sm bg-[#F4F7FB] border border-[#CBD5E1] text-[#152D58] font-mono font-semibold focus:outline-none focus:border-[#152D58]" />
+        </label>
+        <label class="space-y-1 text-xs">
+          <span class="text-[#54647B] font-medium block">Meta VAT/FX (%)</span>
+          <input id="cVat" type="number" value="18" class="w-full px-2.5 py-1.5 rounded-sm bg-[#F4F7FB] border border-[#CBD5E1] text-[#152D58] font-mono font-semibold focus:outline-none focus:border-[#152D58]" />
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div class="p-3.5 rounded-sm bg-[#F4F7FB] border border-[#E3E9F1] z-accent-leaf">
+          <div class="text-xs text-[#54647B]">প্রি-অ্যাড প্রফিট (`CM3` / অর্ডার)</div>
+          <div id="outProfit" class="text-xl font-semibold font-mono mt-0.5 text-[#0D4A32]">৳0</div>
+        </div>
+        <div class="p-3.5 rounded-sm bg-[#F4F7FB] border border-[#E3E9F1] z-accent-sky">
+          <div class="text-xs text-[#54647B]">সর্বোচ্চ Meta CPA (`18%` ভ্যাট বাদে)</div>
+          <div id="outMaxCpa" class="text-xl font-semibold font-mono mt-0.5 text-[#152D58]">৳0</div>
+        </div>
+        <div class="p-3.5 rounded-sm bg-[#F4F7FB] border border-[#E3E9F1] z-accent-red">
+          <div class="text-xs text-[#54647B]">Break-Even ROAS</div>
+          <div id="outBeRoas" class="text-xl font-semibold font-mono mt-0.5 text-[#E51522]">0.00x</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phases Container -->
+    <main id="phasesContainer" class="space-y-4"></main>
+
+    <!-- Corporate Footer -->
+    <footer class="pt-3 border-t-2 border-[#152D58] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#54647B]">
+      <div>
+        <strong class="text-[#152D58] font-semibold">INTERNAL PLAYBOOK</strong> | অপারেশনাল প্লেবুক — অনুমোদিত টিমের জন্য • © ২০২৬ Zaitoon Healthcare Limited
+      </div>
+      <div class="font-mono text-[#152D58] font-medium">
+        HQ: হাউস বিল্ডিং, উত্তরা, ঢাকা · Helpline: 09617401260
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const PHASES = [
+      {
+        id: 1,
+        num: "01",
+        dept: "01 · Research",
+        title: "নিশ ও মার্কেট রিসার্চ (Niche & Demand Discovery)",
+        goal: "অন্ধভাবে প্রোডাক্ট না এনে বাংলাদেশের বাস্তব পেইন-পয়েন্ট, কম্পিটিটর ও ডিমান্ড যাচাই করা।",
+        command: "[01 Research] দিয়ে এই নিশের পেইন-পয়েন্ট, কম্পিটিটর ও COD/RTO ঝুঁকি যাচাই করো।",
+        redFlag: "কোনো সোর্স/তারিখ ছাড়া বাজার সাইজ বা \"হট প্রোডাক্ট\" অনুমান করবেন না; Meta Ad Library ও Daraz রিভিউয়ের অসন্তোষ থেকে গ্যাপ খুঁজুন।",
+        steps: [
+          { id: "p1_1", text: "কাস্টমারের তীব্র পেইন-পয়েন্ট চিহ্নিত করা (বাত/ব্যথা, স্কিন, ওয়েলনেস বা সিজনাল সমস্যা)।" },
+          { id: "p1_2", text: "Meta Ad Library ও Daraz থেকে ৩–৫ জন কম্পিটিটরের অফার, দাম, হুক ও ১-স্টার রিভিউয়ের অভিযোগ নোট করা।" },
+          { id: "p1_3", text: "মার্কেট সাইজ (`TAM/SAM/SOM`) ও BD `COD/RTO` ফ্রিকশন যাচাই (প্রতিটি তথ্যে প্রাইমারি সোর্স ও তারিখসহ)।" },
+          { id: "p1_4", text: "রিপিট অর্ডার বা ক্রস-সেল (`LTV`) সুযোগ আছে কিনা নিশ্চিত করা।" }
+        ]
+      },
+      {
+        id: 2,
+        num: "02",
+        dept: "02 · Product & Sourcing",
+        title: "উইনিং প্রোডাক্ট সিলেকশন ও সোর্সিং",
+        goal: "উচ্চ মার্জিন, কম ড্যামেজ ও নির্ভরযোগ্য সাপ্লায়ার (China OEM / লোকাল ব্যাকআপ) লক করা।",
+        command: "[02 Product] দিয়ে এই প্রোডাক্টের কোট, ≤৳60 স্মার্ট গিফট ও R-15 স্টক-গ্যাপ চেক করো।",
+        redFlag: "স্যাম্পল QC ও লিখিত প্রফরমা ইনভয়েস ছাড়া কখনো `100%` অগ্রিম পেমেন্ট দেবেন না। উচ্চ-দামের গিফট (`৳300+`) মার্জিন খেয়ে ফেলে — গিফট টার্গেট `≤৳60` রাখুন!",
+        steps: [
+          { id: "p2_1", text: "প্রোডাক্ট স্কোরকার্ড পাস: হালকা ওজন, ভঙ্গুর নয়, কমপক্ষে `3x–4x` মার্কআপ, এবং নিষিদ্ধ কিউর ক্লেইম ছাড়াই বিক্রিযোগ্য।" },
+          { id: "p2_2", text: "প্রাইমারি সাপ্লায়ার + ১টি ব্যাকআপ সাপ্লায়ার শর্টলিস্ট ও আসল ল্যান্ডেড `COGS` কোট নেওয়া।" },
+          { id: "p2_3", text: "লিড-টাইম গ্যাপ (`R-15`) চেক: স্টক শেষ হওয়ার `20–25` দিন আগেই রি-অর্ডার/প্রি-বুকিং প্ল্যান রাখা।" },
+          { id: "p2_4", text: "প্যাকেজিং ডাইলাইন, সিল, মেয়াদ ও `Zaitoon` ব্র্যান্ড IP মালিকানা নিশ্চিত করা।" }
+        ]
+      },
+      {
+        id: 3,
+        num: "03",
+        dept: "03 · Finance & Accounting",
+        title: "ইউনিট ইকোনমিক্স (`CM3`) ও ক্যাশ-ফ্লো গেট",
+        goal: "অ্যাডে ১ টাকাও খরচ করার আগে আসল `Max Payable CPA` ও `Break-Even ROAS` লক করা।",
+        command: "[03 Finance] দিয়ে নতুন প্রোডাক্টের CM3, Max Payable CPA ও ৫-দিন COD ল্যাগ স্ট্রেস-টেস্ট করো।",
+        redFlag: "`18%` Meta USD VAT/FX, `RTO` রিটার্ন ফি ও মাসিক ওভারহেড বাদ দিয়ে `CM2` দেখে খুশি হবেন না! ইমারজেন্সি ক্যাশ রিজার্ভ কখনোই অ্যাড স্পেন্ডে ভাঙবেন না।",
+        steps: [
+          { id: "p3_1", text: "পূর্ণ-লোডেড `CM3` হিসাব (`COGS + প্যাক + গিফট + ডেলিভারি + COD + RTO + ১৮% Meta ভ্যাট + ওভারহেড`)।" },
+          { id: "p3_2", text: "Trial বনাম Combo (`40/60` মিক্স) এর `Blended Max Meta CPA` ও `Break-Even ROAS` লক করা।" },
+          { id: "p3_3", text: "স্ট্রেস-টেস্ট (`CPA +30%`, `RTO +5%`, `China +7 দিন দেরি`) চালিয়ে ৫-দিনের COD ল্যাগ ক্যাশ-ফ্লো চেক।" }
+        ]
+      },
+      {
+        id: 4,
+        num: "04",
+        dept: "13 · Legal + 17 · Medical + 14 · QA",
+        title: "লিগ্যাল, মেডিকেল সেফটি ও স্বাধীন QA গেট",
+        goal: "কোর্ট-কাচারি, Meta অ্যাড-ব্যান ও পণ্য বাজেয়াপ্ত হওয়ার ঝুঁকি শূন্যে নামানো।",
+        command: "[13 Legal] দিয়ে PO/রেগুলেটরি চেক করো, তারপর [14 QA] দিয়ে চূড়ান্ত অডিট (`PASS`) নাও।",
+        redFlag: "বিজ্ঞাপনে \"১০০% নির্মূল/কিউর\" বা ভুয়া বিফোর-আফটার = তাৎক্ষণিক `QA FAIL` ও Meta ব্যান ঝুঁকি! কোনো অ্যাড/কপি `14 · QA` `PASS` ছাড়া লাইভ হবে না।",
+        steps: [
+          { id: "p4_1", text: "সাপ্লায়ার PO-তে `50/50` পেমেন্ট, ডিফেক্ট রিপ্লেসমেন্ট ও ব্র্যান্ড IP সুরক্ষা ক্লজ (`GREEN/YELLOW/RED`) চেক।" },
+          { id: "p4_2", text: "BD রেগুলেটরি রোডম্যাপ (`DNCC Trade License → e-TIN/BIN → RJSC → DPDT/DGDA`) অনুযায়ী ফাইলিং চেক।" },
+          { id: "p4_3", text: "মেডিকেল সেফটি (`17 · Medical`) ও স্বাধীন `14 · QA / Red-Team` থেকে লিখিত `PASS` নেওয়া।" }
+        ]
+      },
+      {
+        id: 5,
+        num: "05",
+        dept: "05 · Funnel + 06 · Copy + 07 · Design + 12 · Tech",
+        title: "অফার স্ট্রাকচার, বাংলা কপি, ডিজাইন ও টেক সেটআপ",
+        goal: "সর্বোচ্চ কনভার্টিং `Combo` অফার, Meta-safe ক্রিয়েটিভ ও ফেক-অর্ডার প্রতিরোধী ল্যান্ডিং পেজ তৈরি।",
+        command: "[05 Funnel] দিয়ে অফার সাজাও, [06 Copy] ও [07 Design] দিয়ে ক্রিয়েটিভ বানাও, এবং [12 Tech] দিয়ে ফর্ম সেট করো।",
+        redFlag: "লম্বা/জটিল চেকআউট ফর্ম বা হিডেন ডেলিভারি চার্জ রাখবেন না — এতে `RTO` বাড়ে। ১১-ডিজিট BD ফোন ভ্যালিডেশন বাধ্যতামূলক।",
+        steps: [
+          { id: "p5_1", text: "অফার ডিজাইন: `Trial` বনাম `B2G1/Combo` (অন্তত `50–60%` কম্বো টার্গেট) + ফ্রি `Digital` বা `≤৳60` গিফট।" },
+          { id: "p5_2", text: "Meta-safe বাংলা কপি (`PAS/AIDA` হুক) ও জাইতুন ব্র্যান্ড ডিজাইন কার্ড/প্যাকেজিং প্রস্তুত।" },
+          { id: "p5_3", text: "১১-ডিজিট অ্যান্টি-ফেক COD ফর্ম, Meta Pixel + CAPI ও কুরিয়ার ট্র্যাকিং সেটআপ।" }
+        ]
+      },
+      {
+        id: 6,
+        num: "06",
+        dept: "08 · Publish + 09 · Ads + 10 · Sales + 04 · Ops",
+        title: "লঞ্চ, `Ads` অপটিমাইজেশন, স্পিড-কল ও কুরিয়ার Ops",
+        goal: "ডেলিভারড `CM3` ঠিক রেখে প্রতিদিন অর্ডার প্রসেস, কনফার্ম ও কুরিয়ারে হ্যান্ডঅফ করা।",
+        command: "[09 Ads] দিয়ে CSV অডিট করো, [10 Sales] দিয়ে স্পিড-কল চালাও, [04 Ops] দিয়ে ২:০০ PM কাট-অফ ট্র্যাক করো।",
+        redFlag: "`03 · Finance`-এর `Max Payable CPA` ও `14 · QA PASS` ছাড়া `Ads` স্কেল নিষিদ্ধ! কুরিয়ারে রেড-ফ্ল্যাগড (`RTO` ঝুঁকি) অর্ডার কল/অ্যাডভান্স ছাড়া ছাড়বেন না।",
+        steps: [
+          { id: "p6_1", text: "সিইও অনুমোদন নিয়ে টেস্ট ক্যাম্পেইন লঞ্চ ও প্রতিদিন `CSV` অডিট (`SCALE / PUSH / OBSERVE / KILL`)।" },
+          { id: "p6_2", text: "অর্ডার আসার `5–15` মিনিটের মধ্যে কনফার্মেশন স্পিড-কল + `Green/Yellow/Red` RTO স্কোরিং।" },
+          { id: "p6_3", text: "প্রতিদিন দুপুর `2:00 PM` ডিসপ্যাচ কাট-অফ ও সপ্তাহে ২ বার কুরিয়ার `COD` মিলিয়ে নেওয়া।" }
+        ]
+      },
+      {
+        id: 7,
+        num: "07",
+        dept: "11 · Care + 15 · HR + 16 · B2B",
+        title: "রিটেনশন, `৳0 CPA` রিপিট সেল ও Phase-2 স্কেলিং",
+        goal: "পুরোনো কাস্টমার থেকে `৳0 CPA`-তে রিপিট অর্ডার নেওয়া এবং নিয়ন্ত্রিতভাবে টিম/B2B বাড়ানো।",
+        command: "[11 Care] দিয়ে Day-7 নন-সেলস কল ও VIP রিকল স্ক্রিপ্ট চালাও।",
+        redFlag: "দিন ১–৪৫ কোনো Owner Draw নেবেন না (`100%` রি-ইনভেস্ট)। জনপ্রতি `45+ orders/day` ও ৩ মাসের রানওয়ে ছাড়া নতুন স্টাফ হায়ার করবেন না।",
+        steps: [
+          { id: "p7_1", text: "ডেলিভারির ৭ দিন পর `Day-7` নন-সেলস কেয়ার কল (ব্যবহারবিধি + রিভিউ/রেড-ফ্ল্যাগ চেক)।" },
+          { id: "p7_2", text: "সন্তুষ্ট/VIP কাস্টমারদের ৩০–৪৫ দিনের মাথায় `৳0 CPA` রিপিট রিকল ও কম্বো আপসেল।" },
+          { id: "p7_3", text: "মাসিক লাভ বিভাজন (`60% স্কেল / 25% রিজার্ভ / 15% ওনার ড্র`) ও Phase-2 B2B কর্পোরেট/ফার্মেসি বিস্তার।" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "zaitoon_playbook_checks_v2";
+    let savedChecks = {};
+    try { savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { savedChecks = {}; }
+
+    let activePhase = "all";
+
+    function renderPhases() {
+      const container = document.getElementById("phasesContainer");
+      container.innerHTML = "";
+      const filtered = activePhase === "all" ? PHASES : PHASES.filter(p => String(p.id) === activePhase);
+
+      filtered.forEach(phase => {
+        const doneCount = phase.steps.filter(s => savedChecks[s.id]).length;
+        const card = document.createElement("section");
+        card.className = "z-card p-5 sm:p-6 space-y-4";
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 border-b-2 border-[#152D58] pb-3 relative">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-[#E51522] font-mono">${phase.num}</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-sm bg-[#152D58] text-white">${phase.dept}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-semibold text-[#152D58]">${phase.title}</h3>
+              <p class="text-xs text-[#54647B]">${phase.goal}</p>
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-sm bg-[#F4F7FB] border border-[#CBD5E1] text-[#152D58] shrink-0">
+              ${doneCount} / ${phase.steps.length}
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            ${phase.steps.map(step => `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-sm bg-[#F4F7FB] border border-[#E3E9F1] cursor-pointer hover:border-[#1E73A8] transition">
+                <input type="checkbox" data-step="${step.id}" ${savedChecks[step.id] ? "checked" : ""} class="step-checkbox mt-0.5 accent-[#0D4A32] w-4 h-4 shrink-0" />
+                <span class="text-xs sm:text-sm ${savedChecks[step.id] ? "line-through text-[#54647B]" : "text-[#1C2940]"}">${step.text}</span>
+              </label>
+            `).join("")}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-sm bg-[#EEF7FC] border border-[#CBD5E1] z-accent-sky space-y-1">
+              <div class="text-xs font-semibold text-[#1E73A8]">💬 CEO Command কমান্ড (কপি-পেস্ট)</div>
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs text-[#152D58] break-words">${phase.command}</code>
+                <button data-copy="${phase.command.replace(/"/g, '&quot;')}" class="copy-btn text-xs font-medium px-2.5 py-1 rounded-sm bg-white border border-[#1E73A8] text-[#152D58] hover:bg-[#152D58] hover:text-white transition shrink-0">
+                  কপি
+                </button>
+              </div>
+            </div>
+            <div class="p-3 rounded-sm bg-[#FDF2F3] border border-[#CBD5E1] z-accent-red space-y-1">
+              <div class="text-xs font-semibold text-[#E51522]">⚠️ No Yes-Man রেড-ফ্ল্যাগ</div>
+              <p class="text-xs text-[#1C2940]">${phase.redFlag}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.querySelectorAll(".step-checkbox").forEach(cb => {
+        cb.addEventListener("change", e => {
+          savedChecks[e.target.dataset.step] = e.target.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks)); } catch (err) {}
+          updateProgress();
+          renderPhases();
+        });
+      });
+
+      document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(btn.dataset.copy);
+          const old = btn.textContent;
+          btn.textContent = "কপি ✓";
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        });
+      });
+    }
+
+    function updateProgress() {
+      const total = PHASES.reduce((acc, p) => acc + p.steps.length, 0);
+      const done = PHASES.reduce((acc, p) => acc + p.steps.filter(s => savedChecks[s.id]).length, 0);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `${done} / ${total} সম্পন্ন (${pct}%)`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function updateCalc() {
+      const price = parseFloat(document.getElementById("cPrice").value) || 0;
+      const cogs = parseFloat(document.getElementById("cCogs").value) || 0;
+      const gift = parseFloat(document.getElementById("cGift").value) || 0;
+      const ship = parseFloat(document.getElementById("cShip").value) || 0;
+      const fixed = parseFloat(document.getElementById("cFixed").value) || 0;
+      const vat = (parseFloat(document.getElementById("cVat").value) || 0) / 100;
+
+      const codFee = price * 0.01;
+      const preAdProfit = price - cogs - gift - ship - fixed - codFee;
+      const maxMetaCpa = preAdProfit > 0 ? preAdProfit / (1 + vat) : 0;
+      const beRoas = maxMetaCpa > 0 ? price / maxMetaCpa : 0;
+
+      document.getElementById("outProfit").textContent = `৳${Math.round(preAdProfit)}`;
+      document.getElementById("outMaxCpa").textContent = `৳${Math.round(maxMetaCpa)}`;
+      document.getElementById("outBeRoas").textContent = beRoas > 0 ? `${beRoas.toFixed(2)}x` : "N/A";
+
+      const verdict = document.getElementById("calcVerdict");
+      if (maxMetaCpa >= 350) {
+        verdict.textContent = "GREEN — নিরাপদ মার্জিন";
+        verdict.className = "text-xs font-semibold px-3 py-1 rounded-sm bg-[#EEF6F2] border border-[#0D4A32] text-[#0D4A32]";
+      } else if (maxMetaCpa >= 200) {
+        verdict.textContent = "YELLOW — কম্বো/গিফট অপটিমাইজ করুন";
+        verdict.className = "text-xs font-semibold px-3 py-1 rounded-sm bg-[#FEF9E7] border border-[#6F6224] text-[#6F6224]";
+      } else {
+        verdict.textContent = "RED — লস ঝুঁকি (দাম/খরচ বদলান)";
+        verdict.className = "text-xs font-semibold px-3 py-1 rounded-sm bg-[#FDF2F3] border border-[#E51522] text-[#E51522]";
+      }
+    }
+
+    document.querySelectorAll(".phase-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activePhase = tab.dataset.phase;
+        document.querySelectorAll(".phase-tab").forEach(t => {
+          t.className = t === tab
+            ? "phase-tab text-xs font-semibold px-3 py-1.5 rounded-sm bg-[#152D58] text-white border border-[#152D58]"
+            : "phase-tab text-xs font-medium px-3 py-1.5 rounded-sm bg-[#F4F7FB] text-[#1C2940] border border-[#CBD5E1] hover:border-[#152D58]";
+        });
+        renderPhases();
+      });
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      savedChecks = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      updateProgress();
+      renderPhases();
+    });
+
+    ["cPrice", "cCogs", "cGift", "cShip", "cFixed", "cVat"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateCalc);
+    });
+
+    updateProgress();
+    updateCalc();
+    renderPhases();
+  </script>
+</body>
+</html>
